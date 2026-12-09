@@ -400,7 +400,6 @@ If you only need text responses (no file editing, bash, etc.), set `restricted: 
 
 ## Limitations
 
-- **Prompt length**: Prompts are passed as command-line arguments. The OS limit is typically ~2MB.
 - **No image content blocks**: Only text content is supported in messages.
 - **Stream events**: Raw CLI format, not Messages API SSE events.
 - **`bare` mode auth**: Skips OAuth; requires `ANTHROPIC_API_KEY` env var.

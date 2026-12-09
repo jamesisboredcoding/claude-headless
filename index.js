@@ -201,10 +201,11 @@ class Claude {
 
   _exec(args, prompt) {
     return new Promise((resolve, reject) => {
-      const child = spawn(this.claudePath, [...args, '--', prompt], {
+      const child = spawn(this.claudePath, args, {
         cwd: this.cwd,
-        stdio: ['ignore', 'pipe', 'pipe'],
+        stdio: ['pipe', 'pipe', 'pipe'],
       });
+      child.stdin.end(prompt);
       let stdout = '', stderr = '';
       child.stdout.on('data', d => { stdout += d; });
       child.stderr.on('data', d => { stderr += d; });
@@ -227,10 +228,11 @@ class Claude {
   }
 
   async *_streamLines(args, prompt) {
-    const child = spawn(this.claudePath, [...args, '--', prompt], {
+    const child = spawn(this.claudePath, args, {
       cwd: this.cwd,
-      stdio: ['ignore', 'pipe', 'pipe'],
+      stdio: ['pipe', 'pipe', 'pipe'],
     });
+    child.stdin.end(prompt);
     let buf = '';
     for await (const chunk of child.stdout) {
       buf += chunk.toString();
