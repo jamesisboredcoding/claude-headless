@@ -1,0 +1,22 @@
+name: Feature request
+description: Suggest a new feature or improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The use case or problem this would solve.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API
+      description: How you'd like it to look in code, if you have an idea.
+      render: js
+  - type: textarea
+    id: cli
+    attributes:
+      label: Related CLI flag or command
+      description: If this maps to a `claude` CLI flag or command, which one?

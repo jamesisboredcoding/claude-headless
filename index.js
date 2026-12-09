@@ -158,6 +158,21 @@ class Claude {
     this.messages = new Messages(this);
   }
 
+  // shortcut: parses the human-readable /usage text, update if the CLI changes its wording
+  async usage() {
+    const raw = await this._exec(['-p', '--output-format', 'json'], '/usage');
+    const text = raw.result || '';
+    const pick = re => {
+      const m = text.match(re);
+      return m ? { percent: Number(m[1]), resets: m[2].trim() } : null;
+    };
+    return {
+      session: pick(/Current session: (\d+)% used · resets (.+)/),
+      week: pick(/Current week \(all models\): (\d+)% used · resets (.+)/),
+      text,
+    };
+  }
+
   _buildCommand(params) {
     const args = ['-p'];
 

@@ -302,6 +302,40 @@ app.post('/auth/callback', async (req, res) => {
 
 ---
 
+### Usage Limits
+
+#### `client.usage()`
+
+Returns your subscription's session (5-hour) and weekly usage. Runs the CLI's `/usage` command locally: no model call, no cost.
+
+```js
+const usage = await client.usage();
+// {
+//   session: { percent: 89, resets: 'Dec 9, 12:50pm (Europe/Vilnius)' },
+//   week:    { percent: 56, resets: 'Dec 14, 2pm (Europe/Vilnius)' },
+//   text: '...full /usage output...'
+// }
+
+if (usage.session.percent > 90) {
+  // back off until usage.session.resets
+}
+```
+
+`session` or `week` is `null` if the CLI output doesn't contain that line (e.g. when using an API key instead of a subscription). `resets` is the CLI's human-readable string, not a parsed date.
+
+During streaming, the CLI also emits `rate_limit_event` events with machine-readable utilization (0–1) and Unix reset timestamps:
+
+```js
+for await (const event of client.messages.stream({ messages })) {
+  if (event.type === 'rate_limit_event') {
+    const { five_hour, seven_day } = event.rate_limit_info.unifiedWindows;
+    console.log(five_hour.utilization, new Date(five_hour.resetsAt * 1000));
+  }
+}
+```
+
+---
+
 ### Error Handling
 
 ```js

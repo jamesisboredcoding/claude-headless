@@ -14,6 +14,13 @@ async function test() {
   const expired = await client.auth.isExpired();
   console.log('  loggedIn: %s | expires: %s | expired: %s', status.loggedIn, exp.toISOString(), expired);
 
+  console.log('Test 0b: usage');
+  const usage = await client.usage();
+  assert(usage.session && typeof usage.session.percent === 'number', 'session usage parsed');
+  assert(usage.week && typeof usage.week.percent === 'number', 'week usage parsed');
+  console.log('  session: %s%% (resets %s) | week: %s%% (resets %s)',
+    usage.session.percent, usage.session.resets, usage.week.percent, usage.week.resets);
+
   console.log('Test 1: messages.create');
   const res = await client.messages.create({
     model: 'claude-haiku-5-5',
