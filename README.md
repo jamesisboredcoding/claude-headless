@@ -44,6 +44,7 @@ Creates a client instance. All options are optional and serve as defaults for ev
 | `maxBudgetUsd` | `number` | — | Maximum dollar spend per request |
 | `allowedTools` | `string \| string[]` | — | Tool allowlist (e.g. `['Bash(git *)', 'Read']`) |
 | `bare` | `boolean` | `false` | Minimal mode: skip hooks, plugins, CLAUDE.md. Requires `ANTHROPIC_API_KEY` env var (OAuth won't work) |
+| `minimal` | `boolean` | `false` | Skip user settings, plugins, user hooks, MCP servers not passed via `mcpConfig`, and slash commands. Works with OAuth (unlike `bare`) |
 | `restricted` | `boolean` | `false` | Remove built-in tools (Bash, Read, Edit, etc.). Saves ~7.6k tokens of system prompt overhead. Use when you only need text responses, not agentic tool use |
 | `skipPermissions` | `boolean` | `false` | Bypass all permission checks. Only use in sandboxed environments |
 | `mcpConfig` | `string \| string[]` | — | MCP server config JSON files |
@@ -82,6 +83,7 @@ All parameters are optional and override constructor defaults.
 | `mcp_config` | `string \| string[]` | MCP config override |
 | `add_dirs` | `string \| string[]` | Additional directories override |
 | `bare` | `boolean` | Override bare mode |
+| `minimal` | `boolean` | Override minimal mode |
 | `restricted` | `boolean` | Override restricted mode |
 | `skip_permissions` | `boolean` | Override permission skipping |
 

@@ -13,6 +13,8 @@ export interface ClaudeOptions {
   allowedTools?: string | string[];
   /** Minimal mode: skip hooks, plugins, CLAUDE.md. Requires `ANTHROPIC_API_KEY` (OAuth won't work). */
   bare?: boolean;
+  /** Skip user settings, plugins, user hooks, non-`mcpConfig` MCP servers and slash commands. Works with OAuth. */
+  minimal?: boolean;
   /** Remove built-in tools (Bash, Read, Edit, etc.). Saves ~7.6k tokens of system prompt. */
   restricted?: boolean;
   /** Bypass all permission checks. Only use in sandboxed environments. */
@@ -64,6 +66,8 @@ export interface MessageCreateParams {
   add_dirs?: string | string[];
   /** Override bare mode. */
   bare?: boolean;
+  /** Override minimal mode. */
+  minimal?: boolean;
   /** Override restricted mode. */
   restricted?: boolean;
   /** Override permission skipping. */
@@ -180,6 +184,7 @@ export class Claude {
   systemPrompt?: string;
   allowedTools?: string | string[];
   bare: boolean;
+  minimal: boolean;
   restricted: boolean;
   skipPermissions: boolean;
   mcpConfig?: string | string[];

@@ -149,6 +149,7 @@ class Claude {
     this.systemPrompt = options.systemPrompt;
     this.allowedTools = options.allowedTools;
     this.bare = options.bare || false;
+    this.minimal = options.minimal || false;
     this.restricted = options.restricted || false;
     this.skipPermissions = options.skipPermissions || false;
     this.mcpConfig = options.mcpConfig;
@@ -200,6 +201,10 @@ class Claude {
     }
 
     if (params.bare ?? this.bare) args.push('--bare');
+    // skips user settings (where plugins are enabled) but keeps OAuth, unlike --bare
+    if (params.minimal ?? this.minimal) {
+      args.push('--setting-sources', 'project', '--strict-mcp-config', '--disable-slash-commands');
+    }
     if (params.restricted ?? this.restricted) args.push('--restricted');
     if (params.skip_permissions ?? this.skipPermissions) {
       args.push('--dangerously-skip-permissions');

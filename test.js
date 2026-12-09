@@ -6,6 +6,9 @@ const { Claude } = require('./index');
 async function test() {
   const client = new Claude();
 
+  const minimalArgs = new Claude({ minimal: true })._buildCommand({ prompt: 'x' }).args;
+  assert(minimalArgs.includes('--setting-sources') && minimalArgs.includes('--disable-slash-commands'), 'minimal flags');
+
   console.log('Test 0: auth.status / expiresAt');
   const status = await client.auth.status();
   assert(status.loggedIn, 'logged in');
