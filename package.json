@@ -1,6 +1,6 @@
 {
   "name": "claude-headless",
-  "version": "0.1.3",
+  "version": "0.1.4",
   "description": "Messages API-style SDK for Claude Code CLI (claude -p)",
   "main": "index.js",
   "types": "index.d.ts",
@@ -15,11 +15,21 @@
   "bugs": {
     "url": "https://github.com/jamesisboredcoding/claude-headless/issues"
   },
-  "keywords":["claude", "anthropic", "cli", "headless", "sdk"],
+  "keywords": [
+    "claude",
+    "anthropic",
+    "cli",
+    "headless",
+    "sdk"
+  ],
   "license": "ISC",
   "type": "commonjs",
   "engines": {
     "node": ">=18"
   },
-  "files": ["index.js", "index.d.ts", "README.md"]
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "README.md"
+  ]
 }
