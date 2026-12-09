@@ -1,6 +1,6 @@
 {
   "name": "claude-headless",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Messages API-style SDK for Claude Code CLI (claude -p)",
   "main": "index.js",
   "types": "index.d.ts",
