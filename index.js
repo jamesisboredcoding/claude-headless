@@ -149,6 +149,7 @@ class Claude {
     this.systemPrompt = options.systemPrompt;
     this.allowedTools = options.allowedTools;
     this.bare = options.bare || false;
+    this.restricted = options.restricted || false;
     this.skipPermissions = options.skipPermissions || false;
     this.mcpConfig = options.mcpConfig;
     this.addDirs = options.addDirs;
@@ -184,6 +185,7 @@ class Claude {
     }
 
     if (params.bare ?? this.bare) args.push('--bare');
+    if (params.restricted ?? this.restricted) args.push('--restricted');
     if (params.skip_permissions ?? this.skipPermissions) {
       args.push('--dangerously-skip-permissions');
     }

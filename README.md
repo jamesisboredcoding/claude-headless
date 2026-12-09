@@ -44,6 +44,7 @@ Creates a client instance. All options are optional and serve as defaults for ev
 | `maxBudgetUsd` | `number` | — | Maximum dollar spend per request |
 | `allowedTools` | `string \| string[]` | — | Tool allowlist (e.g. `['Bash(git *)', 'Read']`) |
 | `bare` | `boolean` | `false` | Minimal mode: skip hooks, plugins, CLAUDE.md. Requires `ANTHROPIC_API_KEY` env var (OAuth won't work) |
+| `restricted` | `boolean` | `false` | Remove built-in tools (Bash, Read, Edit, etc.). Saves ~7.6k tokens of system prompt overhead. Use when you only need text responses, not agentic tool use |
 | `skipPermissions` | `boolean` | `false` | Bypass all permission checks. Only use in sandboxed environments |
 | `mcpConfig` | `string \| string[]` | — | MCP server config JSON files |
 | `addDirs` | `string \| string[]` | — | Additional directories Claude can access |
@@ -81,6 +82,7 @@ All parameters are optional and override constructor defaults.
 | `mcp_config` | `string \| string[]` | MCP config override |
 | `add_dirs` | `string \| string[]` | Additional directories override |
 | `bare` | `boolean` | Override bare mode |
+| `restricted` | `boolean` | Override restricted mode |
 | `skip_permissions` | `boolean` | Override permission skipping |
 
 #### Response Object
@@ -384,6 +386,17 @@ if (!exp || exp.getTime() - Date.now() < twoDays) {
 This package spawns `claude -p --output-format json` (or `stream-json --verbose` for streaming) as a child process. It maps Messages API-style parameters to CLI flags, parses the JSON response, and returns it in a shape similar to the [Anthropic Messages API](https://docs.anthropic.com/en/docs/api-reference/messages).
 
 No API key is needed if you're authenticated via `claude auth login` (OAuth, the default). The `bare` mode requires an `ANTHROPIC_API_KEY` environment variable instead.
+
+## System Prompt Overhead
+
+The Claude Code CLI includes its own system prompt (~23k tokens) on every call. This is the cost of wrapping the CLI rather than calling the API directly.
+
+| Mode | System prompt tokens |
+|---|---|
+| Default | ~22,850 |
+| `restricted: true` (no tools) | ~15,200 |
+
+If you only need text responses (no file editing, bash, etc.), set `restricted: true` to save ~7.6k tokens. If you need minimal overhead, use the [Anthropic SDK](https://www.npmjs.com/package/@anthropic-ai/sdk) directly instead — it sends only what you give it.
 
 ## Limitations
 
